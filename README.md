@@ -13,9 +13,9 @@ a web app, **The Hen House**.
 ```
  hen house                         cloud                          keeper's phone
 ┌──────────────┐   MQTT over TLS   ┌──────────────┐   MQTT over   ┌────────────────────┐
-│ ESP32 board  │ ───────────────▶ │ HiveMQ Cloud │ ◀──────────── │ The Hen House      │
-│ beams, light │    port 8883      │ MQTT broker  │  secure Web-  │ (GitHub Pages)     │
-│ door sensor  │  login: board     └──────────────┘  Sockets 8884 │ login: keeper      │
+│ ESP32 board  │ ───────────────▶ │ MQTT broker  │ ◀──────────── │ The Hen House      │
+│ beams, light │    port 8883      │ (EMQX Cloud) │  secure Web-  │ (GitHub Pages)     │
+│ door sensor  │  login: board     └──────────────┘  Sockets 8084 │ login: keeper      │
 └──────────────┘                                     └────────────────────┘
 ```
 

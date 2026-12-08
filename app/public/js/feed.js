@@ -1,4 +1,4 @@
-// Live coop feed over MQTT (HiveMQ Cloud, secure WebSockets).
+// Live coop feed over MQTT (any broker with WebSockets over TLS; we use EMQX Cloud).
 //
 // Topics, all under config.baseTopic (see docs/MQTT.md):
 //   status  retained JSON, board -> app: counts, door, light, sunset

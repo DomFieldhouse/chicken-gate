@@ -46,7 +46,7 @@ export const connect = {
     </div>` : `
     <form class="card control connect-form" data-form="login" autocomplete="on">
       <label class="field"><span>Broker address</span>
-        <input name="url" type="url" inputmode="url" required placeholder="wss://xxxx.s1.eu.hivemq.cloud:8884/mqtt" value="${esc(d.url)}" spellcheck="false" autocapitalize="off"></label>
+        <input name="url" type="url" inputmode="url" required placeholder="wss://xxxx.emqxsl.com:8084/mqtt" value="${esc(d.url)}" spellcheck="false" autocapitalize="off"></label>
       <label class="field"><span>Username</span>
         <input name="user" required autocomplete="username" value="${esc(d.user)}" spellcheck="false" autocapitalize="off"></label>
       <label class="field"><span>Password</span>

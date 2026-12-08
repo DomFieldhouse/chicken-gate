@@ -1,11 +1,12 @@
 # MQTT protocol: board ⇄ broker ⇄ Hen House app
 
 The board (ESP32) and the web app never talk to each other directly. Both
-connect **out** to a HiveMQ Cloud MQTT broker over TLS, each with its own
+connect **out** to a cloud MQTT broker over TLS (EMQX Cloud Serverless,
+free tier; any broker with MQTT over TLS and WebSockets over TLS will do), each with its own
 login. The board accepts no incoming connections.
 
 ```
-ESP32 board ──MQTT/TLS :8883──▶ HiveMQ Cloud ◀──MQTT over WSS :8884── The Hen House (GitHub Pages)
+ESP32 board ──MQTT/TLS :8883──▶ EMQX Cloud ◀──MQTT over WSS :8084 /mqtt── The Hen House (GitHub Pages)
   login: board                                      login: keeper (typed in on the phone)
 ```
 
@@ -90,8 +91,20 @@ reference for firmware v4.
   (no `setInsecure()`); the app only accepts `wss://` addresses (plain `ws://`
   is allowed only for a test broker on `localhost`).
 - Two logins means either can be changed or revoked without touching the other.
-- On HiveMQ Cloud's free plan a login's permission applies to all topics
-  (publish, subscribe, or both), so both logins need "publish and subscribe".
-  Per-topic limits (for example, keeper may only publish to `cmd`) need a paid
-  plan; that is why the board-side checks above matter.
+- If the broker can limit each login to certain topics (EMQX Cloud has an
+  Authorization page for this), use these rules so a stolen keeper login can
+  only ask, never pretend to be the board:
+
+  | Login | Publish | Subscribe |
+  | --- | --- | --- |
+  | `board` | `status`, `log`, `online`, `ack` | `cmd` |
+  | `keeper` | `cmd` | `status`, `log`, `online`, `ack` |
+
+  Even without them, the board-side checks above still apply.
+- The board checks the broker's certificate. EMQX's is signed by a public CA,
+  which `fake_board.py` trusts already; the ESP32 needs that root CA
+  certificate in its firmware (it is public, not a secret).
+- Broker choice: HiveMQ Cloud was the first pick, but it no longer offers a
+  free plan (8 Dec 2026), so the project uses EMQX Cloud Serverless. Nothing
+  in the app or protocol is tied to one broker.
 - The broker address and topic names are not secret and are fine in the code.

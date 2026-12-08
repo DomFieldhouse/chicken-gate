@@ -7,7 +7,7 @@ same checks the firmware does, and answers on `ack`.
 
 Usage (password is asked for, never typed on the command line or saved):
     pip install paho-mqtt
-    python fake_board.py --host xxxx.s1.eu.hivemq.cloud --user board
+    python fake_board.py --host xxxx.emqxsl.com --user board
     python fake_board.py --host localhost --port 1883 --no-tls --user board   (local test broker)
 
 Options: --speed 20 plays the evening 20x faster than real time.
@@ -32,6 +32,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", required=True)
     ap.add_argument("--port", type=int, default=8883)
+    ap.add_argument("--ca", help="CA certificate file, if the broker's certificate is not in the usual trust store")
     ap.add_argument("--no-tls", action="store_true", help="plain MQTT, only for a broker on this computer")
     ap.add_argument("--user", default="board")
     ap.add_argument("--base", default="chickengate/coop1")
@@ -55,7 +56,7 @@ def main():
     c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"chickengate-board-{random.randint(0, 1 << 24):06x}")
     c.username_pw_set(a.user, password)
     if not a.no_tls:
-        c.tls_set(cert_reqs=ssl.CERT_REQUIRED)  # checks the broker's certificate
+        c.tls_set(ca_certs=a.ca, cert_reqs=ssl.CERT_REQUIRED)  # checks the broker's certificate
     c.will_set(f"{base}/online", "offline", qos=1, retain=True)
 
     def publish_status():

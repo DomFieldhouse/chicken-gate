@@ -12,7 +12,7 @@ Live at **https://domfieldhouse.github.io/chicken-gate/** (deployed by
 
 With no login the app shows a demo evening (Sunday 22 November, real
 readings). Tap the **Demo** pill at the top, enter the broker address
-(`wss://<cluster>.s1.eu.hivemq.cloud:8884/mqtt`) and the **keeper** username and
+(for EMQX Cloud Serverless, `wss://<deployment>.emqxsl.com:8084/mqtt`) and the **keeper** username and
 password, and it switches to the live coop over MQTT (see `../docs/MQTT.md`).
 The pill turns green (**Live**), or orange (**Quiet**) if the board has not
 been heard from for 3 minutes or has dropped off.

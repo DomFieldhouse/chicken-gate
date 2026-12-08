@@ -4,7 +4,9 @@
 // Never put a password in this file (it is published on GitHub Pages).
 
 export const config = {
-  // HiveMQ Cloud secure WebSocket address: wss://<your-cluster>.s1.eu.hivemq.cloud:8884/mqtt
+  // The broker's secure WebSocket address, for example EMQX Cloud Serverless:
+  //   wss://<deployment>.emqxsl.com:8084/mqtt
+  // Any MQTT broker with WebSockets over TLS works.
   // Leave as '' to make the keeper paste it on the Connect screen the first time.
   brokerUrl: '',
   // All topics start with this. One coop = one base topic.
