@@ -1,0 +1,12 @@
+{
+  "name": "The Hen House",
+  "short_name": "Hen House",
+  "description": "See whether the hens are home and the house door is shut.",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#FBF3E2",
+  "theme_color": "#FBF3E2",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

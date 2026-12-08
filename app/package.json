@@ -1,0 +1,9 @@
+{
+  "name": "hen-house",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Hen House: phone web app for the chicken gate monitor",
+  "scripts": {
+    "start": "node serve.js"
+  }
+}

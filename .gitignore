@@ -1,0 +1,9 @@
+# Never commit passwords: the board's logins live in secrets.h on the ESP32 only
+secrets.h
+**/secrets.h
+.env
+*.local
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
