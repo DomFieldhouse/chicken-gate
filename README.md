@@ -29,6 +29,8 @@ checked on the board before it acts. Details: [docs/MQTT.md](docs/MQTT.md).
 | --- | --- |
 | `app/` | The Hen House web app: plain HTML, CSS and JavaScript, no build step. Live over MQTT, or a demo evening. |
 | `docs/` | The MQTT protocol, logins and security choices. |
+| `data/event-logs/` | Raw beam, light and door event logs from the board (field and lab tests). |
+| `analysis/` | Scripts that replay the logs through the counting logic (hold-time sweep, report figures). |
 | `tools/fake_board.py` | A stand-in board that plays an evening over MQTT, for testing the app without the coop. |
 
 ## No passwords in here
