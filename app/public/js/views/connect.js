@@ -20,7 +20,8 @@ export const connect = {
 
   render(s, d) {
     const f = feed.state;
-    const [cls, text] = STATUS[f.mode];
+    let [cls, text] = STATUS[f.mode];
+    if (f.mode === 'live' && !f.status) [cls, text] = ['', 'Connected to the broker. Waiting to hear from the house kit…'];
     const heard = f.status ? `Last heard ${Math.round((Date.now() - f.statusAt) / 1000)} s ago (firmware ${esc(f.status.fw || '?')}).` : '';
     const signedIn = f.mode === 'live' || f.mode === 'connecting';
 

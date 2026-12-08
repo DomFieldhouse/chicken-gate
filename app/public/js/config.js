@@ -7,8 +7,7 @@ export const config = {
   // The broker's secure WebSocket address, for example EMQX Cloud Serverless:
   //   wss://<deployment>.emqxsl.com:8084/mqtt
   // Any MQTT broker with WebSockets over TLS works.
-  // Leave as '' to make the keeper paste it on the Connect screen the first time.
-  brokerUrl: '',
+  brokerUrl: 'wss://dafc1913.aka.eu-central-1.emqxsl.com:8084/mqtt',
   // All topics start with this. One coop = one base topic.
   baseTopic: 'chickengate/coop1',
   // The board publishes status at least this often; older than this = "not heard from".
