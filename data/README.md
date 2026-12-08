@@ -9,6 +9,6 @@ its detail, and the board's count of hens inside after the event. `BEAM` rows ar
 | --- | --- | --- |
 | `events (1).csv` | 22 Nov evening with our three hens (15:06 to 16:30), untimed tests after the 18:05 restart, and lab run 1 (27 Nov) | v1 |
 | `events (2).csv` to `events (4).csv` | Lab runs 2 to 4 (27 Nov), including 12 close pairs in run 4 | v1, v2 |
-| `events (5).csv` | 2 Dec evening log with our hens | v3 |
+| `events (5).csv` | 2 Dec evening log with our hens | not recorded in the log |
 
 A second evening of hen data was recorded but its log file was corrupted, so it is not included.
