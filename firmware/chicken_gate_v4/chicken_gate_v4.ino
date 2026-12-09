@@ -566,10 +566,20 @@ void setup() {
     Serial.println(timeValid ? "Clock set" : "Clock NOT set - TLS will fail until it is");
     if (LOCAL_WEB) { MDNS.begin("chickengate"); setupWeb(); }
   } else {
+    int st = WiFi.status();
+    Serial.println("\nWiFi FAILED, status " + String(st) +
+      (st == WL_NO_SSID_AVAIL ? " = network name not found (name wrong, 5 GHz, or out of range)" :
+       st == WL_CONNECT_FAILED ? " = found it but could not join (password wrong, or WPA3-only)" : ""));
+    Serial.println("Networks this board can see (name, signal, channel, security):");
+    int n = WiFi.scanNetworks();
+    for (int i = 0; i < n; i++) {
+      Serial.printf("  '%s'  %d dBm  ch %d  auth %d\n", WiFi.SSID(i).c_str(), WiFi.RSSI(i), WiFi.channel(i), (int)WiFi.encryptionType(i));
+    }
+    if (n <= 0) Serial.println("  (none)");
+    Serial.println("Looking for: '" + String(WIFI_SSID) + "'");
     apMode = true;
     WiFi.mode(WIFI_AP);
     WiFi.softAP("ChickenGate", AP_PASS);
-    Serial.println("\nWiFi FAILED (status " + String(WiFi.status()) + "). Check WIFI_SSID/WIFI_PASS in secrets.h and that the network is 2.4 GHz.");
     Serial.println("AP mode: connect to ChickenGate, open http://192.168.4.1/");
     setupWeb();
   }
