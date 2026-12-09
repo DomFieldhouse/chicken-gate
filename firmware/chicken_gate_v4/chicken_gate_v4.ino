@@ -556,7 +556,7 @@ void setup() {
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  Serial.print("WiFi");
+  Serial.print("WiFi '"); Serial.print(WIFI_SSID); Serial.print("' ");
   for (int i = 0; i < 40 && WiFi.status() != WL_CONNECTED; i++) { delay(500); Serial.print("."); }
   if (WiFi.status() == WL_CONNECTED) {
     Serial.println("\nIP: " + WiFi.localIP().toString());
@@ -569,7 +569,8 @@ void setup() {
     apMode = true;
     WiFi.mode(WIFI_AP);
     WiFi.softAP("ChickenGate", AP_PASS);
-    Serial.println("\nAP mode: connect to ChickenGate, open http://192.168.4.1/");
+    Serial.println("\nWiFi FAILED (status " + String(WiFi.status()) + "). Check WIFI_SSID/WIFI_PASS in secrets.h and that the network is 2.4 GHz.");
+    Serial.println("AP mode: connect to ChickenGate, open http://192.168.4.1/");
     setupWeb();
   }
 
@@ -614,6 +615,12 @@ void loop() {
   if (!apMode && WiFi.status() != WL_CONNECTED) {
     static uint32_t lr = 0;
     if (millis() - lr > 30000) { lr = millis(); WiFi.reconnect(); }
+  }
+  // Hotspot fallback: try the home WiFi again every 5 min (restart), unless someone is using the hotspot.
+  if (apMode && millis() > 300000UL && WiFi.softAPgetStationNum() == 0) {
+    Serial.println("Hotspot mode for 5 min with nobody connected - restarting to try WiFi again");
+    delay(100);
+    ESP.restart();
   }
   if (!timeValid && !apMode && WiFi.status() == WL_CONNECTED) {
     static uint32_t lt = 0;
