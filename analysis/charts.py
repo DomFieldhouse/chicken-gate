@@ -1,6 +1,8 @@
-"""Charts for the Chicken Gate research summary.
-All numbers come from the results recorded in the project chat (22 Nov field test,
-27 Nov lab runs 1-4, and the simulation of 500 evenings). Simulated figures say so in their titles."""
+"""Charts for the Chicken Gate report.
+Measured figures (1-6) come from the event logs: the 22 Nov hen evening and the
+27 Nov lab runs 1-4, via rawdata.json (beam edges and sweep results taken from the logs).
+Figures 7-8 are from an early simulation and are not used in the final report;
+they say SIMULATED in their titles so they cannot be mistaken for measurements."""
 import datetime as dt
 import matplotlib
 matplotlib.use("Agg")
@@ -21,6 +23,9 @@ OUT = "./"
 def T(hms): return dt.datetime(2026, 11, 22, *map(int, hms.split(":")))
 
 # ---------- Fig 1: dusk light + count, 22 Nov (measured) ----------
+# vis_norm = mean of the three visible channels divided by sensor gain, so readings at
+# different auto-gain settings can be compared. The board samples every 30 s (LIGHT_PERIOD_MS):
+# dusk changes over tens of minutes, so that is plenty and keeps the log small. Plotted here at 90 s.
 LIGHT = [19.94,20.4,20.39,20.34,20.6,20.06,19.46,18.74,17.83,17.01,16.29,15.52,14.39,13.48,12.74,12.03,11.82,11.67,11.18,10.34,
          9.81,9.61,9.59,9.0,8.51,8.2,7.78,7.4,6.82,6.11,5.53,5.11,4.16,3.71,3.37,3.06,2.78,2.59,2.34,2.1,1.91,1.77,1.54,1.34,1.12,
          0.96,0.86,0.76,0.67,0.57,0.48,0.4,0.32,0.26,0.21,0.17,0.13,0.1,0.078,0.062]
@@ -28,7 +33,9 @@ lt = [T("15:00:00") + dt.timedelta(seconds=90 * i) for i in range(len(LIGHT))]
 cross = [("16:22:31", 1, "IN"), ("16:23:45", 2, "IN"), ("16:26:04", 3, "IN"), ("16:26:37", 2, "OUT"),
          ("16:27:57", 3, "IN"), ("16:29:56", 4, "IN?")]
 fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 5.6), sharex=True, gridspec_kw={"height_ratios": [2.2, 1], "hspace": 0.12})
+# log scale: light falls by ~300x over the evening, so a linear axis would hide the dusk part
 a.semilogy(lt, LIGHT, color=BLUE, lw=2)
+# DUSK_LEVEL on the board: the light level used as a back-up if the sunset time is unavailable
 a.axhline(0.2, color=INK2, ls=":", lw=1.2)
 a.text(T("15:02:00"), 0.23, "dusk threshold 0.2", color=INK2, fontsize=8.5)
 for ax in (a, b):

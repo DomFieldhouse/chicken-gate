@@ -1,3 +1,6 @@
+"""Draws the hold-time figure from timing_sweep.csv (made by sweep_fine.py).
+Three panels share the x axis so one hold time can be read across all three
+measures at once; the shaded band is the 1100-1950 ms window where all are right."""
 import pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 exec(open("charts.py").read().split("OUT =")[0])   # palette + rcParams
