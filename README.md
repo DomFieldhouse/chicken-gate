@@ -29,6 +29,7 @@ checked on the board before it acts. Details: [docs/MQTT.md](docs/MQTT.md).
 | --- | --- |
 | `app/` | The Hen House web app: plain HTML, CSS and JavaScript, no build step. Live over MQTT, or a demo evening. |
 | `docs/` | The MQTT protocol, logins and security choices. |
+| `firmware/chicken_gate_v4/` | ESP32 firmware v4: v3's sensing plus MQTT over TLS, checked commands. Copy `secrets.example.h` to `secrets.h` and fill it in. |
 | `tools/fake_board.py` | A stand-in board that plays an evening over MQTT, for testing the app without the coop. |
 
 ## No passwords in here
