@@ -17,7 +17,7 @@ All topics start with a base topic, one per coop: `chickengate/coop1`.
 | Topic | Direction | Retained | Payload |
 | --- | --- | --- | --- |
 | `<base>/status` | board → app | yes | JSON status, below. Sent on every change and at least every 60 s. |
-| `<base>/log` | board → app | yes | JSON array of the last 30 events, newest first. Re-sent whenever an event is added. |
+| `<base>/log` | board → app | yes | JSON array of the most recent events, newest first (the last 20 from firmware v4; `fake_board.py` sends 30). Re-sent whenever an event is added. |
 | `<base>/online` | board → app | yes | `online` on connect. `offline` is the board's MQTT last will, so the broker sends it if the board drops off. |
 | `<base>/cmd` | app → board | no | JSON command, below. |
 | `<base>/ack` | board → app | no | JSON reply to each command. |
